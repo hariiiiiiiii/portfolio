@@ -1,17 +1,165 @@
 ---
+import Layout from '../layouts/Layout.astro';
 
+const projects = [
+  {
+    title: "real-time fraud detection",
+    stack: "python · kafka · xgboost · docker · postgresql · redis",
+    desc: "end-to-end pipeline processing 590k+ transactions. xgboost classifier at 96.6% auc on a 1:27 imbalanced dataset using smote and threshold optimization. redis caching cut feature lookup latency by 40%, sustaining 670 tps. grafana dashboard tracking inference at <50ms p95.",
+    url: "https://github.com/hariiiiiiiii"
+  },
+  {
+    title: "kinvault",
+    stack: "flutter · go · nginx · ffmpeg",
+    desc: "self-hosted, privacy-first google photos alternative. custom go backend for low-level filesystem access. nginx serves static assets directly from disk — sub-50ms load times. ffmpeg workers transcode avi/mkv and generate webp thumbnails in the background. flutter client with fault-tolerant uploads and infinite scroll.",
+    url: "https://github.com/hariiiiiiiii"
+  },
+  {
+    title: "swastya+",
+    stack: "flutter · zegocloud · firestore · dart",
+    desc: "maternal healthcare platform built with tropical medicine specialists and pg clinicians from ramaiah medical college. clinical triage protocols translated into stepwise patient assessment flows. hipaa-compliant video consultations via zegocloud webrtc at <200ms latency. anonymous test kit ordering with qr verification.",
+    url: "https://github.com/hariiiiiiiii"
+  }
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <main class="wrap">
+
+    <header>
+      <p class="name">hari.</p>
+      <p class="tagline">software engineer · systems builder · ml practitioner</p>
+      <nav class="links">
+        <a href="https://github.com/hariiiiiiiii" target="_blank" rel="noopener">github</a>
+        <a href="https://linkedin.com/in/haricharan-b" target="_blank" rel="noopener">linkedin</a>
+        <a href="mailto:haricharan006@gmail.com">email</a>
+      </nav>
+    </header>
+
+    <section class="intro">
+      <p>hey, i'm hari</p>
+      <p>ece undergrad at new horizon college of engineering, bangalore (2023–2027). i build real-time data systems, mobile apps, and ml pipelines — things that are fast, reliable, and actually useful.</p>
+      <p>interned at drdo cair working on nlp for defense document retrieval. previously built a fraud detection system, a self-hosted media cloud, and a maternal healthcare platform with clinicians from ramaiah medical college.</p>
+      <p>i like working close to the metal — kafka, docker, go backends, flutter frontends. if it moves data fast or runs on a phone, i'm interested.</p>
+    </section>
+
+    <hr />
+
+    <section>
+      <p class="section-label">experience</p>
+      <div class="entry">
+        <span class="entry-year">2025</span>
+        <div>
+          <p class="entry-title">ml intern · drdo cair</p>
+          <p class="entry-sub">centre for artificial intelligence and robotics, bangalore</p>
+          <p class="entry-desc">built an nlp-powered document recommendation engine over 5,200+ defense documents using spacy and tf-idf vectorization. achieved 0.79 cosine similarity score for top-k retrieval and reduced false positives by 15% via comparative analysis of cosine vs. jaccard similarity algorithms.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section>
+      <p class="section-label">projects</p>
+      {projects.map((p) => (
+        <div class="entry">
+          <span class="entry-year">—</span>
+          <div>
+            <p class="entry-title">
+              <a href={p.url} target="_blank" rel="noopener">{p.title}</a>
+            </p>
+            <p class="entry-sub">{p.stack}</p>
+            <p class="entry-desc" set:html={p.desc} />
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <hr />
+
+    <section>
+      <p class="section-label">skills</p>
+      <p class="skills-list">
+        python, c++, javascript, dart, go, sql · flutter, react native, fastapi, flask, node.js, react.js · xgboost, scikit-learn · docker, apache kafka, postgresql, redis, nginx, grafana, pocketbase · git
+      </p>
+    </section>
+
+    <hr />
+
+    <section>
+      <p class="section-label">elsewhere</p>
+      <div class="entry">
+        <span class="entry-year">now</span>
+        <div>
+          <p class="entry-title">vice president · leo club</p>
+          <p class="entry-sub">new horizon college of engineering · jun 2024 – present</p>
+          <p class="entry-desc">lead a team of 50+ members. organize annual community service events. manage club website development and deployment.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <footer>
+      <p>haricharan b. · bangalore · 2025</p>
+    </footer>
+
+  </main>
+</Layout>
+
+<style>
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  /* Header */
+  .name { font-size: 1.1rem; font-weight: 500; margin-bottom: 0.4rem; }
+  .tagline { color: var(--muted); font-size: 13px; margin-bottom: 1rem; }
+  .links { display: flex; gap: 1.5rem; font-size: 13px; margin-bottom: 3rem; }
+  .links a { color: var(--muted); }
+  .links a:hover { color: var(--accent); text-decoration: none; }
+
+  /* Intro */
+  .intro { color: #bbbbbb; margin-bottom: 3rem; font-size: 13.5px; }
+  .intro p + p { margin-top: 0.8rem; }
+
+  /* Divider */
+  hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+
+  /* Section label */
+  .section-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Entry row */
+  .entry {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .entry-year { color: var(--muted); font-size: 12px; padding-top: 2px; }
+  .entry-title { font-size: 13.5px; font-weight: 500; color: var(--text); margin-bottom: 0.2rem; }
+  .entry-title a { color: var(--text); }
+  .entry-title a:hover { color: var(--accent); text-decoration: none; }
+  .entry-sub { font-size: 12px; color: var(--muted); margin-bottom: 0.5rem; }
+  .entry-desc { font-size: 12.5px; color: var(--dim); line-height: 1.6; }
+
+  /* Skills */
+  .skills-list { font-size: 12.5px; color: var(--dim); line-height: 2; }
+
+  /* Footer */
+  footer { font-size: 11px; color: var(--muted); }
+
+  /* Mobile */
+  @media (max-width: 480px) {
+    .entry { grid-template-columns: 1fr; gap: 0.25rem; }
+    .entry-year { font-size: 11px; }
+  }
+</style>
